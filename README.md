@@ -45,11 +45,14 @@ $~$
 | `75` | AC current | Current drawn from the AC supply by the unit, A |
 | `76` | Bus voltage | DC inverter-bus voltage, VDC |
 | `77` | Comp. current | Current being supplied to the compressor/inverter compressor circuit |
-| `78` | Comp. frequency | Actual compressor inverter frequency, in Hz |
-| | ||
+| `78` | Target comp. frequency | Traget compressor inverter frequency, in Hz |
+| `79` | Comp. frequency | Actual compressor inverter frequency, in Hz |
 | `80` | PWM pump | PWM-controlled water-pump status/control signal |
 | | ||
 | `87` | Suc. pressure |
+| | ||
+| `96` | 2 = P02 error |
+
 
 <br/><br/>
 <br/><br/>
@@ -63,6 +66,8 @@ $~$
 | `2103` | Optional Set | 4 = holiday, 16 = silent mode |
 | | ||
 | `2105` | Target DWH temp |  |
+| | ||
+| `2107` | Target water temp |  |
 | | ||
 | `2114` | Target room temp | |
 

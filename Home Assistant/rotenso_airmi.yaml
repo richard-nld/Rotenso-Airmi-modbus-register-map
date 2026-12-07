@@ -1,0 +1,518 @@
+
+modbus:
+
+  - name: rotenso_airmi
+    type: tcp
+    host: 192.168.x.x
+    port: 502
+    retries: 3
+    delay: 2
+    timeout: 2
+
+
+    sensors:
+      - name: "Room temp"
+        slave: 251
+        address: 40
+        scan_interval: 60
+        input_type: input
+        unique_id: Room temp
+        unit_of_measurement: °C
+        device_class: temperature
+        scale: 0.1
+        precision: 1
+
+      - name: "In water temp"
+        slave: 251
+        address: 42
+        scan_interval: 60
+        input_type: input
+        unique_id: In water temp
+        unit_of_measurement: °C
+        device_class: temperature
+        scale: 0.1
+        precision: 1
+
+      - name: "Out water temp"
+        slave: 251
+        address: 43
+        scan_interval: 60
+        input_type: input
+        unique_id: Out water temp
+        unit_of_measurement: °C
+        device_class: temperature
+        scale: 0.1
+        precision: 1
+
+      - name: "Tank temp"
+        slave: 251
+        address: 46
+        scan_interval: 60
+        input_type: input
+        unique_id: Tank temp
+        unit_of_measurement: °C
+        device_class: temperature
+        scale: 0.1
+        precision: 1
+
+      - name: "Coil temp T3"
+        slave: 251
+        address: 49
+        scan_interval: 60
+        input_type: input
+        unique_id: Coil temp T3
+        unit_of_measurement: °C
+        device_class: temperature
+        scale: 0.1
+        precision: 1
+
+      - name: "Ambient temp"
+        slave: 251
+        address: 50
+        scan_interval: 60
+        input_type: input
+        unique_id: Ambient temp
+        unit_of_measurement: °C
+        device_class: temperature
+        scale: 0.1
+        precision: 1
+
+      - name: "Liquid temp T5"
+        slave: 251
+        address: 51
+        scan_interval: 60
+        input_type: input
+        unique_id: Liquid temp T5
+        unit_of_measurement: °C
+        device_class: temperature
+        scale: 0.1
+        precision: 1
+
+      - name: "Discharge temp TP"
+        slave: 251
+        address: 52
+        scan_interval: 60
+        input_type: input
+        unique_id: Discharge temp TP
+        unit_of_measurement: °C
+        device_class: temperature
+        scale: 0.1
+        precision: 1
+
+      - name: "Suction temp TH"
+        slave: 251
+        address: 53
+        scan_interval: 60
+        input_type: input
+        unique_id: Suction temp TH
+        unit_of_measurement: °C
+        device_class: temperature
+        scale: 0.1
+        precision: 1
+
+      - name: "Water flow"
+        slave: 251
+        address: 64
+        scan_interval: 60
+        input_type: input
+        unique_id: Water flow
+        unit_of_measurement: m³/h
+        device_class: volume_flow_rate
+        scale: 0.1
+        precision: 1
+
+      - name: "EEV-1 open"
+        slave: 251
+        address: 70
+        scan_interval: 60
+        input_type: input
+        unique_id: EEV-1 open
+        unit_of_measurement: STEP
+
+      - name: "EEV-2 open"
+        slave: 251
+        address: 71
+        scan_interval: 60
+        input_type: input
+        unique_id: EEV-2 open
+        unit_of_measurement: STEP
+
+      - name: "DC fan speed 1"
+        slave: 251
+        address: 72
+        scan_interval: 60
+        input_type: input
+        unique_id: DC fan speed 1
+        unit_of_measurement: rpm
+        state_class: measurement
+
+      - name: "Input voltage"
+        slave: 251
+        address: 74
+        scan_interval: 60
+        input_type: input
+        unique_id: Input voltage
+        unit_of_measurement: V
+        device_class: voltage
+
+      - name: "AC current"
+        slave: 251
+        address: 75
+        scan_interval: 60
+        input_type: input
+        unique_id: AC current
+        unit_of_measurement: A
+        device_class: current
+        scale: 0.1
+        precision: 1
+
+      - name: "Comp. frequency"
+        slave: 251
+        address: 79
+        scan_interval: 60
+        input_type: input
+        unique_id: Comp. frequency
+        unit_of_measurement: Hz
+        device_class: frequency
+
+      - name: "Mode"
+        slave: 251
+        address: 2100
+        scan_interval: 10
+        input_type: holding
+        unique_id: Mode
+
+
+
+    switches:
+      - name: "Heatpump On/Off"
+        unique_id: heatpump_on_off
+        address: 2101
+        slave: 251
+        command_on: 1
+        command_off: 0
+        write_type: holding
+        verify:
+          address: 2101
+          input_type: holding
+          state_on: 1
+          state_off: 0
+        scan_interval: 5
+
+      - name: "DHW On/Off"
+        unique_id: dhw_on_off
+        address: 2102
+        slave: 251
+        command_on: 1
+        command_off: 0
+        write_type: holding
+        verify:
+          address: 2102
+          input_type: holding
+          state_on: 1
+          state_off: 0
+        scan_interval: 5
+
+      - name: "Silent On/Off"
+        unique_id: silent_on_off
+        address: 2103
+        slave: 251
+        command_on: 16
+        command_off: 0
+        write_type: holding
+        verify:
+          address: 2103
+          input_type: holding
+          state_on: 16
+          state_off: 0
+        scan_interval: 5
+
+
+
+    climates:
+      - name: "Target room temp"
+        unique_id: Target room temp
+        slave: 251
+        input_type: input
+        scale: 0.1
+        precision: 1
+        temperature_unit: C
+        address: 40
+
+        target_temp_register: 2114
+        temperature_unit: C
+        min_temp: 17
+        max_temp: 30
+        temp_step: 0.5
+        precision: 1
+        scale: 0.1
+        data_type: int16
+        scan_interval: 10
+
+
+      - name: "Target DHW temp"
+        unique_id: Target DHW temp
+        slave: 251
+        input_type: input
+        scale: 0.1
+        precision: 1
+        temperature_unit: C
+        address: 46
+
+        target_temp_register: 2105
+        temperature_unit: C
+        min_temp: 25
+        max_temp: 60
+        temp_step: 1
+        precision: 1
+        scale: 0.1
+        data_type: int16
+        scan_interval: 10
+
+
+      - name: "Target water temp"
+        unique_id: Target water temp
+        slave: 251
+        input_type: holding
+        scale: 0.1
+        precision: 1
+        temperature_unit: C
+        address: 2107
+
+        target_temp_register: 2107
+        temperature_unit: C
+        min_temp: 25
+        max_temp: 45
+        temp_step: 0.5
+        precision: 1
+        scale: 0.1
+        data_type: int16
+        scan_interval: 10
+
+
+
+
+
+template:
+
+  - sensor:
+
+    - name: "Watt"
+      unique_id: watt
+      unit_of_measurement: "W"
+      device_class: power
+      availability: >
+        {{ has_value('sensor.input_voltage')
+          and has_value('sensor.ac_current') }}
+      state: >
+        {{ (states('sensor.input_voltage') | float(0)
+          * states('sensor.ac_current') | float(0)
+          * 0.95) | round(0) }}
+
+
+    - name: "ΔT"
+      unique_id: ΔT
+      unit_of_measurement: "°C"
+      availability: >
+        {{ has_value('sensor.out_water_temp')
+          and has_value('sensor.in_water_temp') }}
+      state: >
+        {{ [((states('sensor.out_water_temp') | float(0))
+          - (states('sensor.in_water_temp') | float(0)))
+          | round(1), 0] | max }}
+
+
+  - binary_sensor:
+    - name: "Compressor state"
+      unique_id: compressor_state
+      state: >
+        {{ states('sensor.comp_frequency') | float(0) > 5 }}
+
+
+
+  - select:
+    - name: "Mode"
+      unique_id: mode
+
+      state: >
+        {% set value = states('sensor.mode') | int %}
+        {% if value == 1 %}
+          Cool
+        {% elif value == 2 %}
+          Heat
+        {% elif value == 4 %}
+          Auto
+        {% else %}
+          Unknown
+        {% endif %}
+
+      options: >
+        {{ ['Cool', 'Heat', 'Auto'] }}
+
+      select_option:
+        - action: modbus.write_register
+          data:
+            hub: rotenso_airmi
+            slave: 251
+            address: 2100
+            value: >
+              {% if option == 'Cool' %}
+                1
+              {% elif option == 'Heat' %}
+                2
+              {% elif option == 'Auto' %}
+                4
+              {% endif %}
+
+
+
+  - triggers:
+      - trigger: state
+        entity_id: binary_sensor.compressor_state
+        from: "off"
+        to: "on"
+    sensor:
+      - name: "Compressor start"
+        unique_id: compressor_start
+        state_class: total_increasing
+        unit_of_measurement: "keer"
+        state: "{{ this.state | int(0) + 1 }}"
+
+
+
+sensor:
+
+  - platform: integration
+    source: sensor.watt
+    name: "Watt total"
+    unit_prefix: k
+    round: 3
+    method: left
+    max_sub_interval:
+      minutes: 5
+
+
+
+
+
+utility_meter:
+
+  compressor_start_counter:
+    name: Compressor start counter
+    source: sensor.compressor_start
+    cycle: daily
+
+  watt_daily:
+    name: Watt daily
+    source: sensor.watt_total
+    cycle: daily
+
+  watt_monthly:
+    name: Watt monthly
+    source: sensor.watt_total
+    cycle: monthly
+
+
+
+
+
+
+automation:
+  - id: rotenso_off
+    alias: Rotenso off
+    description: Switch off Rotenso
+    triggers:
+      - trigger: calendar
+        entity_id: calendar.rotenso_schedule
+        event: start
+    conditions:
+      - condition: template
+        value_template: >
+          {{ trigger.calendar_event.summary == 'Rotenso off' }}
+    actions:
+      - action: switch.turn_off
+        target:
+          entity_id: switch.heatpump_on_off
+    mode: queued
+
+
+
+  - id: rotenso_on
+    alias: Rotenso on
+    description: Switch on Rotenso
+    triggers:
+      - trigger: calendar
+        entity_id: calendar.rotenso_schedule
+        event: start
+    conditions:
+      - condition: template
+        value_template: >
+          {{ trigger.calendar_event.summary == 'Rotenso on' }}
+    actions:
+      - action: switch.turn_on
+        target:
+          entity_id: switch.heatpump_on_off
+    mode: queued
+
+
+
+
+  - id: room_temp
+    alias: Room temperature
+    triggers:
+      - trigger: calendar
+        entity_id: calendar.rotenso_schedule
+        event: start
+    conditions:
+      - condition: template
+        value_template: >
+          {{ trigger.calendar_event.summary.startswith('Temperature ') }}
+    actions:
+      - action: climate.set_temperature
+        target:
+          entity_id: climate.target_room_temp
+        data:
+          temperature: >
+            {{ trigger.calendar_event.summary.split(' ')[1] | float }}
+    mode: queued
+
+
+
+
+
+  - id: silent_on
+    alias: Silent on
+    description: Switch on silent mode
+    triggers:
+      - trigger: calendar
+        entity_id: calendar.rotenso_schedule
+        event: start
+    conditions:
+      - condition: template
+        value_template: >
+          {{ trigger.calendar_event.summary == 'Silent on' }}
+    actions:
+      - action: switch.turn_on
+        target:
+          entity_id: switch.silent_on_off
+    mode: queued
+
+
+
+  - id: silent_off
+    alias: Silent off
+    description: Switch off Silent mode
+    triggers:
+      - trigger: calendar
+        entity_id: calendar.rotenso_schedule
+        event: start
+    conditions:
+      - condition: template
+        value_template: >
+          {{ trigger.calendar_event.summary == 'Silent off' }}
+    actions:
+      - action: switch.turn_off
+        target:
+          entity_id: switch.silent_on_off
+    mode: queued
+
